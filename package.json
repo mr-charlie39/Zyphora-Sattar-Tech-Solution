@@ -1,0 +1,30 @@
+{
+  "name": "zyphora-sattar-tech-solution",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Production Next.js application for Zyphora Sattar Tech Solution - Best Software House in Pakistan",
+  "scripts": {
+    "predev": "node -e \"try { fs.rmSync('.next', { recursive: true, force: true }); } catch (e) {}\"",
+    "dev": "next dev",
+    "prebuild": "node -e \"try { fs.rmSync('.next', { recursive: true, force: true }); } catch (e) {}\"",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "canvas-confetti": "^1.9.3",
+    "framer-motion": "^11.11.17",
+    "lucide-react": "^0.460.0",
+    "motion": "^14.14.0",
+    "next": "^14.2.18",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/canvas-confetti": "^1.9.0",
+    "@types/node": "^20.17.6",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "typescript": "^5.6.3"
+  }
+}
