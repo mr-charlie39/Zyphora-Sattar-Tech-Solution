@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ArrowRight, Quote, Star, Rocket } from 'lucide-react';
 import PortfolioModal from '@/components/ui/PortfolioModal';
 import CounterStats from '@/components/ui/CounterStats';
+import BrandSection from '@/components/ui/BrandSection';
 import { FadeInSection, HeroMotion } from '@/components/ui/MotionPrimitives';
 import { WhatsAppIcon } from '@/components/ui/BrandIcons';
 import { portfolioProjects, testimonialsData, heroStats, companyInfo } from '@/data/siteData';
@@ -248,41 +249,25 @@ export default function PortfolioPage() {
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section
-        className="cta-section"
-        style={{
-          padding: '80px 0',
-          background: 'var(--gradient-dark)',
-          color: '#ffffff',
-          textAlign: 'center',
+      {/* CTA Section (Theme 03: Asymmetric Red & Gold Waves) */}
+      <BrandSection
+        variant="asymmetric-waves"
+        eyebrow="Launch With Zyphora"
+        eyebrowIcon={<Rocket size={14} strokeWidth={2.2} aria-hidden="true" />}
+        heading="Have a Similar Project in Mind?"
+        description="Let our team of engineers turn your specifications into a production-ready software product with transparent milestones and dedicated QA."
+        primaryCta={{
+          label: 'Start Your Project',
+          href: '/contact',
+          icon: <Rocket size={18} strokeWidth={2} aria-hidden="true" />,
         }}
-      >
-        <div className="container">
-          <h2 style={{ fontSize: 'clamp(1.85rem, 3vw, 2.4rem)', marginBottom: '16px', color: '#ffffff', fontWeight: 800 }}>
-            Have a Similar Project in Mind?
-          </h2>
-          <p style={{ maxWidth: '650px', margin: '0 auto 30px', color: 'rgba(255, 240, 216, 0.88)', fontSize: '1.08rem', lineHeight: 1.7 }}>
-            Let our team of engineers turn your specifications into a production-ready software product.
-          </p>
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '16px', flexWrap: 'wrap' }}>
-            <Link href="/contact" className="btn-primary" style={{ padding: '14px 28px' }}>
-              <Rocket size={18} strokeWidth={2} aria-hidden="true" />
-              <span>Start Your Project</span>
-            </Link>
-            <a
-              href={companyInfo.socials.whatsapp}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-secondary"
-              style={{ padding: '14px 28px' }}
-            >
-              <WhatsAppIcon size={18} />
-              <span>Chat with Us</span>
-            </a>
-          </div>
-        </div>
-      </section>
+        secondaryCta={{
+          label: 'Chat with Us',
+          href: companyInfo.socials.whatsapp,
+          external: true,
+          icon: <WhatsAppIcon size={18} />,
+        }}
+      />
 
       <PortfolioModal project={selectedProject} onClose={() => setSelectedProject(null)} />
     </>

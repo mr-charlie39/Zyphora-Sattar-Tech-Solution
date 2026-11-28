@@ -6,6 +6,7 @@ import { Search, Calendar, Clock, ArrowRight, MessageSquare, LayoutGrid, Code2, 
 import { realBlogPosts } from '@/data/blogArticles';
 import { companyInfo } from '@/data/siteData';
 import { WhatsAppIcon } from '@/components/ui/BrandIcons';
+import BrandSection from '@/components/ui/BrandSection';
 import { FadeInSection, HeroMotion } from '@/components/ui/MotionPrimitives';
 
 const getCatIcon = (id: string) => {
@@ -363,44 +364,25 @@ export default function BlogPage() {
         </div>
       </section>
 
-      {/* Interactive Consultation Banner */}
-      <section
-        className="cta-section"
-        style={{
-          padding: '80px 0',
-          background: 'var(--gradient-dark)',
-          color: '#ffffff',
-          textAlign: 'center',
+      {/* Interactive Consultation Banner (Theme 02: Crimson & Golden Geometric Ribbons) */}
+      <BrandSection
+        variant="geometric-ribbons"
+        eyebrow="Innovate With Pakistan's Best Software House"
+        eyebrowIcon={<MessageSquare size={14} strokeWidth={2.2} aria-hidden="true" />}
+        heading="Have a Technical Project or Vision to Discuss?"
+        description="Our engineering leaders in Islamabad are available to review your system requirements and provide a detailed implementation roadmap."
+        primaryCta={{
+          label: 'Request Technical Consultation',
+          href: '/contact',
+          icon: <MessageSquare size={18} strokeWidth={2} aria-hidden="true" />,
         }}
-      >
-        <div className="container" style={{ maxWidth: '850px', margin: '0 auto', padding: '0 24px' }}>
-          <span style={{ color: 'var(--accent-gold)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '2px', fontSize: '0.85rem' }}>
-            Innovate with Pakistan&apos;s Best Software House
-          </span>
-          <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 2.6rem)', margin: '14px 0 18px', color: '#ffffff' }}>
-            Have a Technical Project or Vision to Discuss?
-          </h2>
-          <p style={{ margin: '0 auto 30px', color: 'var(--border-color)', fontSize: '1.1rem', lineHeight: 1.7 }}>
-            Our engineering leaders in Islamabad are available to review your system requirements and provide a detailed implementation roadmap.
-          </p>
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '16px', flexWrap: 'wrap' }}>
-            <Link href="/contact" className="btn-primary" style={{ padding: '14px 32px' }}>
-              <MessageSquare size={18} strokeWidth={2} aria-hidden="true" />
-              <span>Request Technical Consultation</span>
-            </Link>
-            <a
-              href={companyInfo.socials.whatsapp}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-secondary"
-              style={{ padding: '14px 28px' }}
-            >
-              <WhatsAppIcon size={18} />
-              <span>Chat on WhatsApp</span>
-            </a>
-          </div>
-        </div>
-      </section>
+        secondaryCta={{
+          label: 'Chat on WhatsApp',
+          href: companyInfo.socials.whatsapp,
+          external: true,
+          icon: <WhatsAppIcon size={18} />,
+        }}
+      />
     </>
   );
 }

@@ -26,6 +26,7 @@ import {
 } from 'lucide-react';
 import JobApplicationForm from '@/components/forms/JobApplicationForm';
 import FAQAccordion from '@/components/ui/FAQAccordion';
+import BrandSection from '@/components/ui/BrandSection';
 import { FadeInSection, HeroMotion } from '@/components/ui/MotionPrimitives';
 import { jobPositions } from '@/data/siteData';
 import { FAQItem } from '@/types';
@@ -422,34 +423,19 @@ export default function CareersPage() {
         </div>
       </section>
 
-      {/* CTA */}
-      <section
-        className="cta-section"
-        style={{
-          padding: '80px 0',
-          background: 'var(--gradient-dark)',
-          color: '#ffffff',
-          textAlign: 'center',
+      {/* CTA (Theme 01: Flowing Red & Gold) */}
+      <BrandSection
+        variant="flowing-gold"
+        eyebrow="Talent Network"
+        eyebrowIcon={<UserPlus size={14} strokeWidth={2.2} aria-hidden="true" />}
+        heading="Didn't Find the Right Role?"
+        description="We are always interested in connecting with extraordinary talent. Send us your resume and tell us how you can contribute to our engineering teams."
+        primaryCta={{
+          label: 'Send General Application',
+          onClick: () => setSelectedJob('General Talent Application'),
+          icon: <Mail size={18} strokeWidth={2} aria-hidden="true" />,
         }}
-      >
-        <div className="container">
-          <h2 style={{ fontSize: 'clamp(1.85rem, 3vw, 2.4rem)', marginBottom: '16px', color: '#ffffff', fontWeight: 800 }}>
-            Didn&apos;t Find the Right Role?
-          </h2>
-          <p style={{ maxWidth: '650px', margin: '0 auto 30px', color: 'rgba(255, 240, 216, 0.88)', fontSize: '1.08rem', lineHeight: 1.7 }}>
-            We are always interested in connecting with extraordinary talent. Send us your resume and tell us how you can contribute.
-          </p>
-          <button
-            type="button"
-            className="btn-primary"
-            onClick={() => setSelectedJob('General Talent Application')}
-            style={{ padding: '14px 28px' }}
-          >
-            <Mail size={18} strokeWidth={2} aria-hidden="true" />
-            <span>Send General Application</span>
-          </button>
-        </div>
-      </section>
+      />
 
       {selectedJob && (
         <JobApplicationForm positionTitle={selectedJob} onClose={() => setSelectedJob(null)} />

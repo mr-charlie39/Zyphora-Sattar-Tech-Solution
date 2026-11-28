@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import CounterStats from '@/components/ui/CounterStats';
 import CompanyLogo from '@/components/ui/CompanyLogo';
+import BrandSection from '@/components/ui/BrandSection';
 import { FadeInSection, HeroMotion } from '@/components/ui/MotionPrimitives';
 import { LinkedInIcon, GitHubIcon } from '@/components/ui/BrandIcons';
 import { teamMembers, heroStats, companyInfo } from '@/data/siteData';
@@ -489,34 +490,24 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section
-        style={{
-          padding: '80px 0',
-          background: 'var(--gradient-dark)',
-          color: '#ffffff',
-          textAlign: 'center',
+      {/* CTA Section (Theme 01: Flowing Red & Gold) */}
+      <BrandSection
+        variant="flowing-gold"
+        eyebrow="Careers & Collaboration"
+        eyebrowIcon={<Users size={14} strokeWidth={2.2} aria-hidden="true" />}
+        heading="Want to Join Our High-Growth Engineering Team?"
+        description="We are always scouting for ambitious developers, UI/UX designers, and growth specialists in Islamabad and remotely."
+        primaryCta={{
+          label: 'View Open Positions',
+          href: '/careers',
+          icon: <Briefcase size={18} strokeWidth={2} aria-hidden="true" />,
         }}
-      >
-        <div className="container">
-          <h2 style={{ fontSize: 'clamp(1.85rem, 3vw, 2.4rem)', marginBottom: '16px', color: '#ffffff', fontWeight: 800 }}>
-            Want to Join Our High-Growth Engineering Team?
-          </h2>
-          <p style={{ maxWidth: '650px', margin: '0 auto 30px', color: 'rgba(255, 240, 216, 0.88)', fontSize: '1.08rem', lineHeight: 1.7 }}>
-            We are always scouting for ambitious developers, designers, and marketers in Islamabad and remotely.
-          </p>
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '16px', flexWrap: 'wrap' }}>
-            <Link href="/careers" className="btn-primary" style={{ padding: '14px 28px' }}>
-              <Briefcase size={18} strokeWidth={2} aria-hidden="true" />
-              <span>View Open Positions</span>
-            </Link>
-            <Link href="/contact" className="btn-outline-light" style={{ padding: '14px 28px' }}>
-              <Mail size={18} strokeWidth={2} aria-hidden="true" />
-              <span>Contact Office</span>
-            </Link>
-          </div>
-        </div>
-      </section>
+        secondaryCta={{
+          label: 'Contact Office',
+          href: '/contact',
+          icon: <Mail size={18} strokeWidth={2} aria-hidden="true" />,
+        }}
+      />
     </>
   );
 }

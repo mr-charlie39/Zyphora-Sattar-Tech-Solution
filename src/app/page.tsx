@@ -43,7 +43,8 @@ import FAQAccordion from '@/components/ui/FAQAccordion';
 import CounterStats from '@/components/ui/CounterStats';
 import PortfolioModal from '@/components/ui/PortfolioModal';
 import { FadeInSection, HeroMotion } from '@/components/ui/MotionPrimitives';
-import { FacebookIcon, LinkedInIcon, GitHubIcon } from '@/components/ui/BrandIcons';
+import BrandSection from '@/components/ui/BrandSection';
+import { FacebookIcon, LinkedInIcon, GitHubIcon, WhatsAppIcon } from '@/components/ui/BrandIcons';
 import {
   companyInfo,
   servicesData,
@@ -365,58 +366,70 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. Why Choose Section */}
-      <section className="intro" style={{ padding: '80px 0', backgroundColor: 'var(--color-warm-cream)' }}>
-        <div className="container">
-          <FadeInSection style={{ textAlign: 'center', marginBottom: '50px' }}>
-            <h2 className="section-title">
-              <Star size={26} strokeWidth={2} style={{ color: 'var(--color-brand-yellow)' }} fill="currentColor" aria-hidden="true" />
-              <span>Why Choose ZYPHORA SATTAR?</span>
-            </h2>
-            <p style={{ maxWidth: '800px', margin: '0 auto', color: 'var(--color-text-muted)', fontSize: '1.05rem' }}>
-              As a <strong>top IT company in Pakistan</strong>, we deliver enterprise-grade digital excellence through:
-            </p>
-          </FadeInSection>
-
+      {/* 4. Why Choose Section (Theme 01: Flowing Red & Gold) */}
+      <BrandSection
+        variant="flowing-gold"
+        eyebrow="Why Partner With Us"
+        eyebrowIcon={<Star size={14} strokeWidth={2.2} fill="currentColor" aria-hidden="true" />}
+        heading="Why Choose ZYPHORA SATTAR?"
+        description="As a top IT company in Pakistan, we deliver enterprise-grade digital excellence through agile engineering, transparent delivery, and dedicated 24/7 technical support."
+        features={[
+          { text: '100% In-House Senior Engineers' },
+          { text: 'Milestone-Based Transparent Pricing' },
+          { text: 'Post-Launch Warranty & SLA Support' },
+          { text: 'Global Time-Zone Overlap (US, UK, UAE)' },
+        ]}
+        primaryCta={{
+          label: 'Explore Our Services',
+          href: '/services',
+          icon: <LayoutGrid size={17} strokeWidth={2} aria-hidden="true" />,
+        }}
+        secondaryCta={{
+          label: 'Meet Our Team',
+          href: '/about',
+          icon: <Users size={17} strokeWidth={2} aria-hidden="true" />,
+        }}
+        mediaSlot={
           <div
             className="benefits-grid"
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
-              gap: '22px',
-              textAlign: 'center',
+              gridTemplateColumns: 'repeat(2, minmax(140px, 1fr))',
+              gap: '16px',
+              width: '100%',
             }}
           >
             {[
-              { icon: <Coins size={28} strokeWidth={1.75} aria-hidden="true" />, title: 'Cost Efficient' },
-              { icon: <Clock size={28} strokeWidth={1.75} aria-hidden="true" />, title: 'Minimal Timelines' },
-              { icon: <CheckCircle2 size={28} strokeWidth={1.75} aria-hidden="true" />, title: 'Quality Standards' },
-              { icon: <Headphones size={28} strokeWidth={1.75} aria-hidden="true" />, title: '24/7 Support' },
-              { icon: <Users size={28} strokeWidth={1.75} aria-hidden="true" />, title: 'Expert Team' },
-              { icon: <Lightbulb size={28} strokeWidth={1.75} aria-hidden="true" />, title: 'Innovative Ideas' },
+              { icon: <Coins size={24} strokeWidth={1.9} aria-hidden="true" />, title: 'Cost Efficient' },
+              { icon: <Clock size={24} strokeWidth={1.9} aria-hidden="true" />, title: 'Minimal Timelines' },
+              { icon: <CheckCircle2 size={24} strokeWidth={1.9} aria-hidden="true" />, title: 'Quality Standards' },
+              { icon: <Headphones size={24} strokeWidth={1.9} aria-hidden="true" />, title: '24/7 Support' },
+              { icon: <Users size={24} strokeWidth={1.9} aria-hidden="true" />, title: 'Expert Team' },
+              { icon: <Lightbulb size={24} strokeWidth={1.9} aria-hidden="true" />, title: 'Innovative Ideas' },
             ].map((b, i) => (
               <div
                 key={i}
                 className="benefit-item"
                 style={{
-                  padding: '30px 18px',
-                  backgroundColor: 'var(--color-soft-beige)',
-                  borderRadius: 'var(--radius-card)',
+                  padding: '22px 14px',
+                  backgroundColor: 'var(--color-warm-cream-light)',
+                  borderRadius: '14px',
                   border: '1px solid var(--color-border)',
-                  boxShadow: 'var(--shadow-sm)',
+                  boxShadow: 'var(--shadow-md)',
+                  textAlign: 'center',
                 }}
               >
-                <div style={{ color: 'var(--color-brand-red)', marginBottom: '12px', display: 'inline-flex' }}>
+                <div style={{ color: 'var(--color-brand-red)', marginBottom: '8px', display: 'inline-flex' }}>
                   {b.icon}
                 </div>
-                <h4 style={{ color: 'var(--color-deep-black)', fontSize: '1.08rem', margin: 0, fontWeight: 700 }}>
+                <h4 style={{ color: 'var(--color-deep-black)', fontSize: '0.96rem', margin: 0, fontWeight: 800 }}>
                   {b.title}
                 </h4>
               </div>
             ))}
           </div>
-        </div>
-      </section>
+        }
+      />
 
       {/* 5. Video Showcase Section */}
       <section className="video-section" style={{ padding: '80px 0', backgroundColor: 'var(--color-soft-beige)' }}>
@@ -589,6 +602,74 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* 6.5 Featured Service Promotion (Theme 02: Crimson & Golden Geometric Ribbons) */}
+      <BrandSection
+        variant="geometric-ribbons"
+        eyebrow="Enterprise Digital Transformation"
+        eyebrowIcon={<Rocket size={14} strokeWidth={2.2} aria-hidden="true" />}
+        heading="Scale Your Business With Custom Web, Mobile & AI Automation"
+        description="From high-converting Next.js web platforms and Flutter mobile apps to n8n workflow automation and technical SEO, our Islamabad engineering team builds systems that outperform."
+        features={[
+          { text: 'Next.js, React & Node.js Architecture' },
+          { text: 'Flutter & Native Android Mobile Apps' },
+          { text: 'AI Workflows & CRM Automation' },
+          { text: 'Technical SEO & Core Web Vitals' },
+        ]}
+        primaryCta={{
+          label: 'Request Free Consultation',
+          href: '/contact',
+          icon: <Send size={17} strokeWidth={2} aria-hidden="true" />,
+        }}
+        secondaryCta={{
+          label: 'Chat on WhatsApp',
+          href: companyInfo.socials.whatsapp,
+          external: true,
+          icon: <WhatsAppIcon size={17} />,
+        }}
+        mediaSlot={
+          <div
+            style={{
+              backgroundColor: 'var(--color-warm-cream-light)',
+              borderRadius: '18px',
+              padding: '14px',
+              border: '3px solid var(--color-brand-yellow)',
+              boxShadow: 'var(--shadow-lg)',
+              maxWidth: '430px',
+              width: '100%',
+            }}
+          >
+            <img
+              src="/meeting.png"
+              alt="Zyphora Sattar Engineering Strategy Session"
+              style={{ width: '100%', height: '240px', objectFit: 'cover', borderRadius: '12px', display: 'block' }}
+            />
+            <div style={{ padding: '14px 8px 4px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px' }}>
+              <div>
+                <div style={{ fontWeight: 800, color: 'var(--color-deep-black)', fontSize: '1rem' }}>
+                  24-Hour Project Roadmap
+                </div>
+                <div style={{ fontSize: '0.84rem', color: 'var(--color-text-muted)' }}>
+                  Direct technical scoping with senior architects
+                </div>
+              </div>
+              <span
+                style={{
+                  backgroundColor: 'var(--color-brand-red)',
+                  color: '#FFFFFF',
+                  fontSize: '0.78rem',
+                  fontWeight: 800,
+                  padding: '6px 12px',
+                  borderRadius: '9999px',
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                Free Audit
+              </span>
+            </div>
+          </div>
+        }
+      />
 
       {/* 7. Portfolio Section */}
       <section id="portfolio" className="portfolio" style={{ padding: '80px 0', backgroundColor: 'var(--color-soft-beige)' }}>
@@ -873,45 +954,61 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 9. Clients / Brand Section */}
-      <section className="clients-section" style={{ padding: '64px 0', backgroundColor: 'var(--color-deep-black)', color: '#ffffff' }}>
-        <div className="container">
-          <div style={{ textAlign: 'center', marginBottom: '32px' }}>
-            <h2 className="section-title" style={{ color: '#ffffff' }}>
-              <Handshake size={26} strokeWidth={1.9} style={{ color: 'var(--color-brand-yellow)' }} aria-hidden="true" />
-              <span>Our Happy Clients &amp; Global Partners</span>
-            </h2>
-          </div>
+      {/* 9. Global Clients & Achievements (Theme 03: Asymmetric Red & Gold Waves) */}
+      <BrandSection
+        variant="asymmetric-waves"
+        eyebrow="Global Recognition & Partnerships"
+        eyebrowIcon={<Handshake size={14} strokeWidth={2.2} aria-hidden="true" />}
+        heading="Trusted by 40+ International Clients & Tech Leaders"
+        description="We engineer production software across Pakistan, the UAE, the UK, the USA, and Canada—building on modern cloud, mobile, and payment ecosystems."
+        primaryCta={{
+          label: 'View Complete Portfolio',
+          href: '/portfolio',
+          icon: <Briefcase size={17} strokeWidth={2} aria-hidden="true" />,
+        }}
+        secondaryCta={{
+          label: 'Start Your Project',
+          href: '/contact',
+          icon: <Rocket size={17} strokeWidth={2} aria-hidden="true" />,
+        }}
+        mediaSlot={
           <div
-            className="clients-slider"
             style={{
-              display: 'flex',
-              justifyContent: 'center',
-              alignItems: 'center',
-              gap: '36px',
-              flexWrap: 'wrap',
-              fontSize: '1.15rem',
-              fontWeight: 700,
-              letterSpacing: '1px',
-              color: 'rgba(255, 240, 216, 0.78)',
+              display: 'grid',
+              gridTemplateColumns: 'repeat(2, minmax(135px, 1fr))',
+              gap: '14px',
+              width: '100%',
             }}
           >
-            {['GOOGLE CLOUD', 'MICROSOFT', 'AWS', 'APPLE IOS', 'META TECH', 'STRIPE'].map((brand) => (
+            {[
+              { name: 'GOOGLE CLOUD', sub: 'Search & Web Vitals' },
+              { name: 'MICROSOFT', sub: 'Enterprise Systems' },
+              { name: 'AWS CLOUD', sub: 'DevOps & Infrastructure' },
+              { name: 'APPLE IOS', sub: 'Mobile Ecosystem' },
+              { name: 'META TECH', sub: 'React & Growth' },
+              { name: 'STRIPE', sub: 'FinTech & SaaS' },
+            ].map((partner) => (
               <div
-                key={brand}
+                key={partner.name}
                 style={{
-                  padding: '10px 20px',
-                  borderRadius: '10px',
-                  border: '1px solid rgba(255, 240, 216, 0.14)',
-                  backgroundColor: 'rgba(255, 255, 255, 0.03)',
+                  padding: '16px 14px',
+                  borderRadius: '14px',
+                  backgroundColor: 'var(--color-warm-cream-light)',
+                  border: '1px solid var(--color-border)',
+                  boxShadow: 'var(--shadow-md)',
                 }}
               >
-                {brand}
+                <div style={{ fontWeight: 800, color: 'var(--color-deep-black)', fontSize: '0.94rem', marginBottom: '2px' }}>
+                  {partner.name}
+                </div>
+                <div style={{ fontSize: '0.78rem', color: 'var(--color-brand-red)', fontWeight: 700 }}>
+                  {partner.sub}
+                </div>
               </div>
             ))}
           </div>
-        </div>
-      </section>
+        }
+      />
 
       {/* 10. Blog Preview Section */}
       <section id="blog" className="blog" style={{ padding: '80px 0', backgroundColor: 'var(--color-warm-cream)' }}>

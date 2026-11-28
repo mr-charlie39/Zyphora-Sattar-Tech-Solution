@@ -23,6 +23,7 @@ import {
   Cloud,
 } from 'lucide-react';
 import { servicesData, pricingPlans, companyInfo } from '@/data/siteData';
+import BrandSection from '@/components/ui/BrandSection';
 import { FadeInSection, HeroMotion } from '@/components/ui/MotionPrimitives';
 import { WhatsAppIcon } from '@/components/ui/BrandIcons';
 
@@ -382,41 +383,25 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section
-        className="cta-section"
-        style={{
-          padding: '80px 0',
-          background: 'var(--gradient-dark)',
-          color: '#ffffff',
-          textAlign: 'center',
+      {/* CTA Section (Theme 02: Crimson & Golden Geometric Ribbons) */}
+      <BrandSection
+        variant="geometric-ribbons"
+        eyebrow="Custom Enterprise Architecture"
+        eyebrowIcon={<Rocket size={14} strokeWidth={2.2} aria-hidden="true" />}
+        heading="Ready to Build Something Extraordinary?"
+        description="Speak directly with our senior software architects today to discuss your project scope, delivery timeline, and receive a customized milestone quote."
+        primaryCta={{
+          label: 'Request Custom Quote',
+          href: '/contact',
+          icon: <MessageSquare size={18} strokeWidth={2} aria-hidden="true" />,
         }}
-      >
-        <div className="container">
-          <h2 style={{ fontSize: 'clamp(1.85rem, 3vw, 2.4rem)', marginBottom: '16px', color: '#ffffff', fontWeight: 800 }}>
-            Ready to Build Something Extraordinary?
-          </h2>
-          <p style={{ maxWidth: '650px', margin: '0 auto 30px', color: 'rgba(255, 240, 216, 0.88)', fontSize: '1.08rem', lineHeight: 1.7 }}>
-            Speak directly with our senior software architects today to discuss your project scope and receive a customized quote.
-          </p>
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '16px', flexWrap: 'wrap' }}>
-            <Link href="/contact" className="btn-primary" style={{ padding: '14px 28px' }}>
-              <MessageSquare size={18} strokeWidth={2} aria-hidden="true" />
-              <span>Request Custom Quote</span>
-            </Link>
-            <a
-              href={companyInfo.socials.whatsapp}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-secondary"
-              style={{ padding: '14px 28px' }}
-            >
-              <WhatsAppIcon size={18} />
-              <span>Chat on WhatsApp</span>
-            </a>
-          </div>
-        </div>
-      </section>
+        secondaryCta={{
+          label: 'Chat on WhatsApp',
+          href: companyInfo.socials.whatsapp,
+          external: true,
+          icon: <WhatsAppIcon size={18} />,
+        }}
+      />
     </>
   );
 }
